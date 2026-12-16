@@ -24,7 +24,7 @@ jobs:
           from pathlib import Path
           p = Path("data/calendars.json")
           digest = hashlib.sha256(p.read_bytes()).hexdigest()
-          expected = "0b96c2cc618a15862a532c18b3507ccf9269c65cea6cd0c431a94d1da950288"
+          expected = "0b96c2cc618a15862a532c18b3507ccf9269c65cea6cd0c4317a94d1da950288"
           assert digest == expected, f"Unexpected calendars.json SHA256: {digest}"
           print(f"Verified original dataset: {p.stat().st_size} bytes, SHA256 {digest}")
           PY
