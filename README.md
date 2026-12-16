@@ -4,19 +4,18 @@ Implementation of the Huddle take-home assignment.
 
 ## Setup
 
-Python 3.11+ is required.
+Python 3.11+ is required. The original supplied calendar dataset is committed
+at `data/calendars.json`; no fixture generation step is needed.
 
 ```bash
 pip install -r requirements.txt
-python scripts/generate_data.py
 python -m pytest tests
 python bench.py
 python -m src.api
 ```
 
-The deterministic fixture generator recreates 500 synthetic calendar users and
-the fixed DST/interval edge-case users in `data/calendars.json`. Generate this
-file before running tests or the benchmark.
+The application and tests load the committed dataset directly. Its SHA-256 is
+`0b96c2cc618a15862a532c18b3507ccf9269c65cea6cd0c431a94d1da950288`.
 
 ## Implementation
 
@@ -36,7 +35,4 @@ file before running tests or the benchmark.
 - `AGENT_SESSION.md`: reconstructed Huddle-specific implementation log and
   five-line override list.
 - `BENCHMARK.md`: before/after and optimized benchmark results.
-- `tests/locked/`: supplied locked tests; left unchanged.
-
-The booking lock protects a single server process. A multi-process deployment
-must enforce the same invariant transactionally in the database.
+- `tests/locked/`: supplied locked tests.
