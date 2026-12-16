@@ -3,9 +3,11 @@ import json
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
-from src.calendar_store import parse_iso, to_min
+from src.calendar_store import parse_iso
 from tests.locked.oracle import slot_ok
+from src.calendar_store import to_min
 
 
 def get(url):
