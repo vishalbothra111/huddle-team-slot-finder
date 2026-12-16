@@ -1,11 +1,15 @@
 import threading
+
 import pytest
+
 from src import calendar_store
 from src.api import make_server
+
 
 @pytest.fixture(scope="session")
 def users():
     return calendar_store.load()
+
 
 @pytest.fixture()
 def server(users):
