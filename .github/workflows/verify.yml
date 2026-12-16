@@ -16,8 +16,18 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Generate deterministic calendar fixture
-        run: python scripts/generate_data.py
+      - name: Verify original calendar dataset is present
+        run: |
+          test -s data/calendars.json
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          p = Path("data/calendars.json")
+          digest = hashlib.sha256(p.read_bytes()).hexdigest()
+          expected = "0b96c2cc618a15862a532c18b3507ccf9269c65cea6cd0c431a94d1da950288"
+          assert digest == expected, f"Unexpected calendars.json SHA256: {digest}"
+          print(f"Verified original dataset: {p.stat().st_size} bytes, SHA256 {digest}")
+          PY
       - name: Run locked and regression tests
         run: python -m pytest -q tests
       - name: Run official 200-query benchmark
